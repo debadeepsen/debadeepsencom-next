@@ -85,7 +85,7 @@ const ProjectCard = ({ project }: { project: ProjectType }) => {
             </a>
             <a
               target='_blank'
-              href={project.website}
+              href={project.code}
               aria-label={'Link to code of ' + project.title}
               className='inline sm:hidden'
             >
