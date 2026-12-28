@@ -9,7 +9,7 @@ import LoadingOverlay from '../LoadingOverlay'
 import Menu from '../menu/Menu'
 import PageBottom from '../PageBottom'
 import ColorModeChanger from '../helpers/ColorModeChanger'
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { setMenuOpen } from '@/store/slices/menuSlice'
 import BackToTop from '../BackToTop'
 import LoadingSVG from '../SVGs/LoadingSVG'
@@ -30,7 +30,10 @@ const Main = ({ children }: { children: React.ReactNode }) => {
   )
 
   const dispatch = useAppDispatch()
-  dispatch(setMenuOpen(false))
+
+  useEffect(() => {
+    dispatch(setMenuOpen(false))
+  }, [dispatch])
 
   return (
     <Suspense
